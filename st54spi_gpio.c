@@ -78,11 +78,8 @@ long st54spi_gpio_dev_ioctl(struct file *pfile, unsigned int cmd, unsigned long 
 		ret = gpio_get_value(st54spi_gpio_dev->gpiod_reset);
 		break;
 	case ST54SPI_SET_GPIO:
-		if ((arg == 0) || (arg == 1)) {
+		if (arg == 1) {
 			gpio_set_value(st54spi_gpio_dev->gpiod_reset, arg);
-			if (arg == 0) {
-				usleep_range(3000, 3001);
-				}
 		} else {
 			pr_err("%s bad arg %lu\n", __func__, arg);
 			ret = -ENOIOCTLCMD;
